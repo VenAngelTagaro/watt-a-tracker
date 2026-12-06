@@ -1,0 +1,25 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+flask = "==3.1.0"
+python-dateutil = "==2.9.0"
+pdfplumber = "==0.11.6"
+paho-mqtt = "==2.1.0"
+
+[dev-packages]
+pytest = "*"
+ruff = "*"
+mypy = "*"
+pre-commit = "*"
+types-python-dateutil = "*"
+
+[requires]
+python_version = "3.12"
+
+[scripts]
+start = "bash -c 'PYTHONPATH=. python -m src.api'"
+test = "bash -c 'PYTHONPATH=. pytest tests/ -v'"
+bump = "python scripts/bump_version.py"
