@@ -4,7 +4,10 @@ import 'package:dio/dio.dart';
 import './TokenStorage.dart';
 
 class UserSession {
-  static const String baseUrl = "http://localhost:3000";
+  static const String baseUrl = String.fromEnvironment(
+    "API_URL",
+    defaultValue: "http://localhost:3000",
+  );
 
   static String? token;
   static String? userId;

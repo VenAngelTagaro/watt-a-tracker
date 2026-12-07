@@ -59,8 +59,14 @@ class _LoginScreen extends State<LoginScreen> {
         (Route<dynamic> route) => false,
       );
     } on DioException catch (e) {
+      print(
+        "LOGIN FAILED: ${e.response?.statusCode} ${e.response?.data} ${e.message}",
+      );
+
+      final data = e.response?.data;
+
       showStatusBanner(context, [
-        e.response?.data?["message"] ?? "Error",
+        data is Map ? (data["message"] ?? "Error") : "Can't reach the server.",
       ], false);
     }
   }

@@ -8,7 +8,7 @@ const itemRouter = require("./route/ItemRoute");
 const rateRouter = require("./route/RateRoute");
 require("./config/db.js");
 
-app.use(cors({ origin: process.env.FRONTEND_URL }));
+app.use(cors({ origin: process.env.FRONTEND_URL || "http://localhost:8000" }));
 app.use(express.json());
 
 app.use(rateRouter);
